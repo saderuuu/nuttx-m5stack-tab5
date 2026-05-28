@@ -665,6 +665,14 @@ config ARCH_BOARD_ESP32P4_FUNCTION_EV_BOARD
 	---help---
 		The ESP32-P4 Function EV Board features the ESP32-P4 CPU with two RISC-V cores.
 
+config ARCH_BOARD_ESP32P4_M5STACK_TAB5
+    bool "M5Stack Tab5"
+    depends on ARCH_CHIP_ESP32P4
+	select ARCH_HAVE_BUTTONS
+	select ARCH_HAVE_IRQBUTTONS
+    ---help---
+        M5Stack Tab5 development kit based on the ESP32-P4.
+
 config ARCH_BOARD_ESP32P4_PICO_WIFI_WARESHARE
 	bool "Waveshare ESP32-P4-PICO-WIFI"
 	depends on ARCH_CHIP_ESP32P4
@@ -3706,6 +3714,7 @@ config ARCH_BOARD
 	default "esp32c6-xiao"                 if ARCH_BOARD_ESP32C6_XIAO
 	default "esp32h2-devkit"               if ARCH_BOARD_ESP32H2_DEVKIT
 	default "esp32p4-function-ev-board"    if ARCH_BOARD_ESP32P4_FUNCTION_EV_BOARD
+	default "esp32p4-m5stack-tab5"    	   if ARCH_BOARD_ESP32P4_M5STACK_TAB5
 	default "esp32p4-pico-wifi-wareshare"  if ARCH_BOARD_ESP32P4_PICO_WIFI_WARESHARE
 	default "et-stm32-stamp"               if ARCH_BOARD_ET_STM32_STAMP
 	default "tlsr8278adk80d"               if ARCH_BOARD_TLSR8278ADK80D
@@ -5039,6 +5048,9 @@ source "boards/risc-v/esp32h2/esp32h2-devkit/Kconfig"
 endif
 if ARCH_BOARD_ESP32P4_FUNCTION_EV_BOARD
 source "boards/risc-v/esp32p4/esp32p4-function-ev-board/Kconfig"
+endif
+if ARCH_BOARD_ESP32P4_M5STACK_TAB5
+source "boards/risc-v/esp32p4/esp32p4-m5stack-tab5/Kconfig"
 endif
 if ARCH_BOARD_ESP32P4_PICO_WIFI_WARESHARE
 source "boards/risc-v/esp32p4/esp32p4-pico-wifi-wareshare/Kconfig"
